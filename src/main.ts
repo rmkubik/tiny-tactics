@@ -8,31 +8,32 @@ import { Projectile } from "./game/entities/Projectile";
 import { Entity } from "./game/entities/Entity";
 import { Velocity } from "./game/components/Velocity";
 import { Color } from "./theme/Color";
+import { OnPlaceAbility } from "./game/components/OnPlaceAbility";
+import { Ability } from "./game/abilities/Ability";
 
 let context = new GameContext();
 
-let entities: Entity[] = [new Soldier()];
-
 love.load = () => {
   context.board.onTileClicked = (row, col) => {
-    const player = entities[0];
+    const player = context.entities[0];
     if (!player) return;
-    player.components.get(Position)?.set({ row, col });
-
-    const projectile = new Projectile();
-    entities.push(projectile);
-    projectile.components.get(SpriteSheet)?.load();
     const playerPos = player.components.get(Position);
-    if (playerPos) {
-      projectile.components.get(Position)?.set(playerPos.asWorldPosition());
-    }
+    if (!playerPos) return;
+    playerPos.set({ row, col });
+    player.components.get(OnPlaceAbility)?.executeAt(playerPos, context);
   };
+  const player = new Soldier();
+  player.components.add(
+    new OnPlaceAbility(new Ability({ type: "projectile", pattern: "cross" }))
+  );
+  context.entities.push(player);
+
   /**
    * TODO:
    * Do we need to preload images for things like projectiles that
    * will be dynamically created later on?
    */
-  entities.forEach((entity) => {
+  context.entities.forEach((entity) => {
     entity.components.get(SpriteSheet)?.load();
   });
 };
@@ -40,7 +41,7 @@ love.load = () => {
 love.draw = () => {
   context.board.draw();
 
-  entities.forEach((entity) => {
+  context.entities.forEach((entity) => {
     const position = entity.components.get(Position);
     const spriteSheet = entity.components.get(SpriteSheet);
 
@@ -70,10 +71,8 @@ love.draw = () => {
   });
 };
 
-console.log(Color.fromHex("d31212").r);
-
 love.update = (dt) => {
-  entities.forEach((entity) => {
+  context.entities.forEach((entity) => {
     const velocity = entity.components.get(Velocity);
     const position = entity.components.get(Position);
 

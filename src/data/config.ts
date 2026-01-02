@@ -11,3 +11,5 @@ export const colors = {
   forestGreen: Color.fromHex("5d6527"),
 };
 export const GAME_SCALE = 3;
+export const PROJECTILE_SPEED = 120;
+export const COMPENDIUM_FRAME_SIZE = 16;

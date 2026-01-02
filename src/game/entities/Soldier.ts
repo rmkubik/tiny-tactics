@@ -1,3 +1,4 @@
+import { COMPENDIUM_FRAME_SIZE } from "../../data/config";
 import { Position } from "../components/Position";
 import { SpriteSheet } from "../components/SpriteSheet";
 import { Entity } from "./Entity";
@@ -15,8 +16,8 @@ export class Soldier extends Entity {
          */
         assetPath:
           "assets/Compendium/Animations/Abysgorn the Leviathan/Abysgorn.png",
-        frameWidth: 16,
-        frameHeight: 16,
+        frameWidth: COMPENDIUM_FRAME_SIZE,
+        frameHeight: COMPENDIUM_FRAME_SIZE,
       })
     );
   }

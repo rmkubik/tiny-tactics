@@ -1,3 +1,4 @@
+import { COMPENDIUM_FRAME_SIZE, PROJECTILE_SPEED } from "../../data/config";
 import { Position } from "../components/Position";
 import { SpriteSheet } from "../components/SpriteSheet";
 import { Velocity } from "../components/Velocity";
@@ -15,10 +16,10 @@ export class Projectile extends Entity {
          * running npm run build.
          */
         assetPath: "assets/projectiles/fireball.png",
-        frameWidth: 16,
-        frameHeight: 16,
+        frameWidth: COMPENDIUM_FRAME_SIZE,
+        frameHeight: COMPENDIUM_FRAME_SIZE,
       })
     );
-    this.components.add(new Velocity(120, 0));
+    this.components.add(new Velocity(0, 0));
   }
 }

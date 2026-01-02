@@ -14,5 +14,5 @@ Added `@gamely/tstl-console` to convert `console.log` to Lua's `print()` for deb
 
 ## Development
 
-- `npm start` - build the game into `dist` and then run it via Love2D
-- `npm build` - build the game and
+- `npm run dev` - this will watch `src` directory and relaunch the game whenever a change is detected.
+- `npm run build` - this will compile the TS in `src` to lua in `dist`. It will also copy `assets` into `dist`.

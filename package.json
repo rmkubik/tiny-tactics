@@ -1,0 +1,30 @@
+{
+  "name": "tiny-tactics",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "prestart": "npm run build",
+    "start": "npm run start:game",
+    "start:game": "lib/love.app/Contents/MacOS/love dist",
+    "build": "npm run build:clean && npm run build:src && npm run build:assets:copy",
+    "build:src": "tstl",
+    "build:clean": "rm -rf dist",
+    "build:assets:copy": "cp -r assets dist/assets",
+    "//dev": "TODO: This needs to clean dist and copy assets and other build logic too",
+    "dev": "run-p dev:*",
+    "dev:src": "tstl --watch",
+    "//dev:game": "We need to use start:game directly to avoid the prestart build",
+    "dev:game": "nodemon --exec 'npm run start:game' --watch dist/*.lua"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@gamely/tstl-console": "^1.0.0",
+    "love-typescript-definitions": "^11.5.2",
+    "nodemon": "^3.1.11",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.9.3",
+    "typescript-to-lua": "^1.33.2"
+  }
+}

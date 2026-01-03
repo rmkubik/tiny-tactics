@@ -1,4 +1,4 @@
-import { TILE_SIZE } from "../../data/config";
+import { BOARD_TILE_PADDING, TILE_SIZE } from "../../data/config";
 import { Component } from "./Component";
 
 export type BoardPosition = {
@@ -17,21 +17,21 @@ function isWorldPosition(
   return "x" in position && "y" in position;
 }
 
-function convertBoardPositionToWorldPosition(
+export function convertBoardPositionToWorldPosition(
   position: BoardPosition
 ): WorldPosition {
   return {
-    x: position.col * TILE_SIZE,
-    y: position.row * TILE_SIZE,
+    x: position.col * (TILE_SIZE + BOARD_TILE_PADDING),
+    y: position.row * (TILE_SIZE + BOARD_TILE_PADDING),
   };
 }
 
-function convertWorldPositionToBoardPosition(
+export function convertWorldPositionToBoardPosition(
   position: WorldPosition
 ): BoardPosition {
   return {
-    col: Math.floor(position.x / TILE_SIZE),
-    row: Math.floor(position.y / TILE_SIZE),
+    col: Math.floor(position.x / (TILE_SIZE + BOARD_TILE_PADDING)),
+    row: Math.floor(position.y / (TILE_SIZE + BOARD_TILE_PADDING)),
   };
 }
 
@@ -86,5 +86,9 @@ export class Position extends Component {
 
   asWorldPosition(): WorldPosition {
     return this._position;
+  }
+
+  equalTo(position: Position) {
+    return position.x === this.x && position.y === this.y;
   }
 }

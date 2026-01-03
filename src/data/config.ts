@@ -1,6 +1,7 @@
 import { Color } from "../theme/Color";
 
 export const TILE_SIZE = 48;
+export const BOARD_TILE_PADDING = 8;
 export const colors = {
   red: new Color(1, 0, 0),
   green: new Color(0, 1, 0),
